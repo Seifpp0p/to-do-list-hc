@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo App</title>
+</head>
+
+<body>
+  <h1>Todo List</h1>
+
+  <details>
+    <summary>How to use the Todo App</summary>
+    <p>Add tasks and manage them easily.</p>
+    <p>Highlight important tasks like <mark>urgent</mark>.</p>
+    <p>Press <kbd>Enter</kbd> to add a task quickly.</p>
+    <p>Smart input: <kbd>Finish hw #study !high @2026-03-10T18:30</kbd></p>
+  </details>
+
+  <br />
+
+  <form id="todoForm">
+    <input id="todoInput" type="text" placeholder="Enter task" />
+
+    <select id="priority">
+      <option value="low">Low priority </option>
+      <option value="medium">Medium priority </option>
+      <option value="high">High priority </option>
+    </select>
+
+    <input type="datetime-local" id="dueDate" />
+
+    <button type="submit">Add</button>
+  </form>
+
+  <br />
+
+  <input id="searchInput" type="text" placeholder="Search task" />
+
+  <br /><br />
+
+  <button type="button" data-filter="all">All</button>
+  <button type="button" data-filter="active">Active</button>
+  <button type="button" data-filter="done">Done</button>
+
+  <br /><br />
+
+  <button type="button" id="clearCompletedBtn">Clear Completed</button>
+  <button type="button" id="clearAllBtn">Clear All</button>
+  <button type="button" id="restoreBtn">Restore Last Deleted</button>
+
+  <p id="stats"></p>
+
+  <label>Progress:</label>
+  <progress id="taskProgress" value="0" max="100"></progress>
+
+  <ul id="todoList"></ul>
+
+  <dialog id="deleteDialog">
+    <p id="deleteText">Are you sure?</p>
+    <button id="confirmDelete" type="button">Yes</button>
+    <button id="cancelDelete" type="button">Cancel</button>
+  </dialog>
+
+  <dialog id="editDialog">
+    <p>Edit Task</p>
+    <input id="editInput" type="text" />
+    <br /><br />
+    <button id="saveEdit" type="button">Save</button>
+    <button id="cancelEdit" type="button">Cancel</button>
+  </dialog>
+
+  <dialog id="reminderDialog">
+    <p id="reminderText">Reminder</p>
+    <button id="reminderDone" type="button">Mark Done</button>
+    <button id="reminderSnooze" type="button">Snooze 10 min</button>
+    <button id="reminderClose" type="button">Close</button>
+  </dialog>
+
+  <dialog id="summaryDialog">
+    <h3>Daily Summary</h3>
+    <p id="todayTasks"></p>
+    <p id="overdueTasks"></p>
+    <button id="closeSummary" type="button">Close</button>
+  </dialog>
+
+  <script src="../src/shared/utils.js"></script>
+  <script src="../src/services/storage.js"></script>
+
+  <script src="../src/core/state.js"></script>
+  <script src="../src/core/dom.js"></script>
+
+  <script src="../src/features/smartInput.js"></script>
+  <script src="../src/features/dialogs.js"></script>
+  <script src="../src/features/trash.js"></script>
+  <script src="../src/features/pin.js"></script>
+  <script src="../src/features/reminders.js"></script>
+  <script src="../src/features/summary.js"></script>
+
+  <script src="../src/core/render.js"></script>
+  <script src="../src/core/handlers.js"></script>
+
+  <script src="../src/main.js"></script>
+</body>
+</html>
